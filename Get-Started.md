@@ -89,7 +89,58 @@ Market:
 This will let players only to execute the command and not console.
 
 ### Reply Messages & Execute commands.
-Now let
+They are the actions that will happen when the command is executed.
+You can make the plugin do other commands by the player, or by the console or all online players or even any online player when the command is executed.
+By default if you add a command to the `ExecuteCommands` field it will make the console do that command whenever the customcommand is used, but you can use `Command Tags` to change that. These tags are explain here:
+```'[CONSOLE]': command will be excuted by console.
+'[ALL_ONLINE]': command will be executed BY every online player, variable '{oplayer} = other player we are executing the command by.
+'[ALL_ONLINE_CONSOLE]': command will be executed for every online player BY console, variable '{oplayer} = other player we are executing the command for.
+'[PLAYER]': command will be executed by the player.
+'[PLAYER_CERTAIN][<player name>]': executes command by a specific player. <player name> can be a variable (like '{arg:x}').
+```
+Just put one of these tags **BEFORE** the command and it will do it's job. Here's an example of each one:
+
+```
+ExecuteCommands:
+  - [CONSOLE]op {player} -> ops the player, this command will be run by console!
+  - [ALL_ONLINE]say hi {player}, i'm {oplayer} -> this command will be executed by every other online player.
+  - [ALL_ONLINE_CONSOLE]op {oplayer} -> ops every player online!
+  - [PLAYER]openmenu kits -> this command will be executed by the player, makes him open the menu 'kits' for example.
+  - [PLAYER_CERTAIN][{arg:0}]say hi -> arguments will be explained later.
+```
+
+Every text in the `ReplyMessages` list will be sent to the command sender when this command is used, by default messages are sent to the command sender, but you can also change that, by `Message Tags`! which are explain here:
+
+```
+'[BROADCAST]': makes it broadcast message to all online player. using {oplayer} for the other player's (that is receiving the message) name.
+'[SEND_OTHER][<player>]': makes it sends the message to another player.```
+```
+
+Here's an example use of each one:
+```
+ReplyMessages:
+  - '[BROADCAST]{player} has executed my cool command! you can also execute my cool command, {oplayer}!' -> this command will be broadcast to every online player.
+  - '[SEND_OTHER][arg:0]hi there' -> will be explain later.
+```
+
+### Optional & Required Args
+These are pretty simple. args are every text sender puts after the command label so for example if a player executed this command: 
+`/give TitanDev apple 1`. `give` will be the label, and `TitanDev` will be the first argument (arg 0), and `apple` will be the second argument (arg 1),
+And the `1` is the third argument (arg 2). 
+CustomCommand allow you to have unlimited amount of args to use them in your `ReplyMessages` and `ExecuteCommands`, required arg is an arg that must be
+given for the command to run properly (or else it will send an error message) while an optional arg is optional, the sender doesn't need to specify it.
+
+You might also need to check whether an arg is a valid online/offline player, or a valid number. This can be achieved by using arg suffixes, these are (case sensitive) :
+```
+- OnlinePlayer: Checks if the arg is a name of an online player.
+- OfflinePlayer: Checks if the arg is a name of a player, and if this player has joined the server before.
+- num: Checks if the arg is a number (1, 2, 3, 4..)
+```
+
+These are used like this: `arg name:suffix`
+w 
+
+
 
 
 
