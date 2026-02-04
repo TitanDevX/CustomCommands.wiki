@@ -4,7 +4,8 @@
  You can create commands from in-game by executing the command `/cuc createCommand <lable>`, but the command the actual command can be configured from the config (commands.yml) in its own section.
 Execute the command and you will see this in your commands.yml now:
 
-### When you first create command it should look like this:
+### Minimal Config
+#### When you first create command it should look like this:
 ```yaml
 # Your command label goes here.
 Label:
