@@ -72,11 +72,7 @@ To use a condition with a command, reference it by its ID in the `conditions.yml
 ```yaml
 MyCommand:
   ExecuteCommands:
-    - "[If:1] say {player} is at least level 10!"
-    - "[If:!1] say {player} needs to be at least level 10!"
-  ReplyMessages:
-    - "[If:2]&6Welcome back, TitanDev!"
-    - "[If:!2]&7Welcome, {player}!"
+    - "[If:1] say {player} is at least level 10!"]
 ```
 
 ## Best Practices
