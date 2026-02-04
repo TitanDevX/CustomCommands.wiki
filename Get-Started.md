@@ -5,7 +5,7 @@
 Execute the command and you will see this in your commands.yml now:
 
 ### Minimal Config
-#### When you first create command it should look like this:
+> When you first create command it should look like this:
 ```yaml
 # Your command label goes here.
 Label:
